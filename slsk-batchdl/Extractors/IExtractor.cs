@@ -17,6 +17,7 @@ namespace Extractors
             (InputType.CSV,         CsvExtractor.InputMatches,      () => new CsvExtractor()),
             (InputType.YouTube,     YouTubeExtractor.InputMatches,  () => new YouTubeExtractor()),
             (InputType.Spotify,     SpotifyExtractor.InputMatches,  () => new SpotifyExtractor()),
+            (InputType.Tidal,       TidalExtractor.InputMatches,    () => new TidalExtractor()),
             (InputType.Bandcamp,    BandcampExtractor.InputMatches, () => new BandcampExtractor()),
             (InputType.MusicBrainz, MusicBrainzExtractor.InputMatches,() => new MusicBrainzExtractor()),
             (InputType.Soulseek,    SoulseekExtractor.InputMatches, () => new SoulseekExtractor()),

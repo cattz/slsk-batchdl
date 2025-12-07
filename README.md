@@ -4,7 +4,7 @@ A smart and configurable downloader for Soulseek. Built with Soulseek.NET.
 
 ### Features
 
-- Accepts various input sources like CSV files, Spotify or YouTube URLs, or standard text queries
+- Accepts various input sources like CSV files, Spotify, Tidal, or YouTube URLs, or standard text queries
 - Can download individual songs, playlists, albums, or full artist discographies
 - Intelligently selects the best album or song based on user configuration and heuristics
 - For those who don't trust full auto downloading, album downloads can be [interactive](#shortcuts--interactive-mode). The best results will be listed first.
@@ -35,6 +35,7 @@ A smart and configurable downloader for Soulseek. Built with Soulseek.NET.
    - [CSV file](#csv-file)
    - [YouTube](#youtube)
    - [Spotify](#spotify)
+   - [Tidal](#tidal)
    - [Bandcamp](#bandcamp)
    - [MusicBrainz](#musicbrainz)
    - [Soulseek Link](#soulseek-link)
@@ -69,7 +70,7 @@ A smart and configurable downloader for Soulseek. Built with Soulseek.NET.
 #### General Options
 ```
 -p, --path <path>               Download directory
---input-type <type>             [csv|youtube|spotify|bandcamp|string|list] (default: auto)
+--input-type <type>             [csv|youtube|spotify|tidal|bandcamp|string|list] (default: auto)
 --name-format <format>          Name format for downloaded tracks. See `--help name-format`
     
 -n, --number <maxtracks>        Download the first n tracks of a playlist
@@ -143,6 +144,15 @@ A smart and configurable downloader for Soulseek. Built with Soulseek.NET.
 --spotify-token <token>         Spotify access token
 --spotify-refresh <token>       Spotify refresh token
 --remove-from-source            Remove downloaded tracks from source playlist
+```
+#### Tidal Options
+```
+--tidal-token <token>           Tidal access token
+--tidal-refresh <token>         Tidal refresh token
+--tidal-token-path <path>       Path to Tidal token file (default: ~/.config/sldl/tidal_token.json)
+--tidal-client-id <id>          Tidal client ID (optional, uses default if not set)
+--tidal-client-secret <secret>  Tidal client secret (optional, uses default if not set)
+--remove-from-source            Remove downloaded tracks from source favorites
 ```
 #### YouTube Options 
 ```
@@ -298,6 +308,30 @@ sldl spotify-likes --spotify-id 123456 --spotify-secret 123456 --spotify-refresh
 spotify-token access is only valid for 1 hour. spotify-refresh will enable sldl to renew access every time it is run (and can be used without including spotify-token)
 </details>
 
+### Tidal
+Any playlist, album, mix, or track url, or `tidal-likes` / `tidal-favorites` for your favorite tracks, or `tidal-albums` for favorite albums.
+
+#### Authentication
+
+On first use, sldl will initiate a device code login flow:
+
+1. Run any Tidal command:
+   ```bash
+   sldl tidal-likes -n 1 --print-tracks
+   ```
+2. sldl will display a URL and code. Open the URL in your browser and enter the code to authorize.
+3. After successful login, the token is saved to `~/.config/sldl/tidal_token.json` and will be reused automatically.
+
+You can also specify a custom token path with `--tidal-token-path`.
+
+#### Supported inputs
+- `tidal-likes` or `tidal-favorites` - Your favorite tracks
+- `tidal-albums` - Your favorite albums
+- `https://tidal.com/browse/playlist/...` - A playlist
+- `https://tidal.com/browse/album/...` - An album
+- `https://tidal.com/browse/track/...` - A single track
+- `https://tidal.com/browse/mix/...` - A mix
+
 ### Bandcamp
 A bandcamp track, album, or artist url. Download a single track, an album, or an artist's
 entire discography. Also accepts wishlist URLs. Extraction might fail due to cloudflare; download the html to a local file and point sldl to it using `--from-html` in case of issues.
@@ -408,7 +442,7 @@ path = ~/downloads/sldl-youtube
 The following operators are supported for use in profile-cond: &&, ||, ==, !=, !{bool}.  
 The following variables are available:
 ```
-input-type        ("youtube"|"csv"|"string"|"bandcamp"|"spotify")
+input-type        ("youtube"|"csv"|"string"|"bandcamp"|"spotify"|"tidal")
 download-mode     ("normal"|"aggregate"|"album"|"album-aggregate")
 interactive       (bool)
 ```
@@ -612,6 +646,12 @@ sldl "tracks.csv"
 ```bash
 sldl "https://open.spotify.com/playlist/id"
 sldl "spotify-likes"
+```
+
+##### Download your Tidal favorites or a Tidal playlist
+```bash
+sldl "tidal-likes"
+sldl "https://tidal.com/browse/playlist/..."
 ```
 
 ##### Download the albums of a spotify playlist

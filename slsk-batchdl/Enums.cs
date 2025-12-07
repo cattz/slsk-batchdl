@@ -38,6 +38,7 @@ namespace Enums
         List,
         Soulseek,
         MusicBrainz,
+        Tidal,
         None = -1,
     }
 

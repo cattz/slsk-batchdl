@@ -38,6 +38,11 @@ public class Config
     public string spotifySecret = "";
     public string spotifyToken = "";
     public string spotifyRefresh = "";
+    public string tidalToken = "";
+    public string tidalRefresh = "";
+    public string tidalTokenPath = "";
+    public string tidalClientId = "";
+    public string tidalClientSecret = "";
     public string ytKey = "";
     public string username = "";
     public string password = "";
@@ -831,6 +836,26 @@ public class Config
                     case "--str":
                     case "--spotify-refresh":
                         spotifyRefresh = GetParameter(ref i);
+                        break;
+                    case "--ttk":
+                    case "--tidal-token":
+                        tidalToken = GetParameter(ref i);
+                        break;
+                    case "--ttr":
+                    case "--tidal-refresh":
+                        tidalRefresh = GetParameter(ref i);
+                        break;
+                    case "--ttp":
+                    case "--tidal-token-path":
+                        tidalTokenPath = GetParameter(ref i);
+                        break;
+                    case "--tci":
+                    case "--tidal-client-id":
+                        tidalClientId = GetParameter(ref i);
+                        break;
+                    case "--tcs":
+                    case "--tidal-client-secret":
+                        tidalClientSecret = GetParameter(ref i);
                         break;
                     case "--yk":
                     case "--youtube-key":
